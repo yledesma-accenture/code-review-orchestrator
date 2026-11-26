@@ -8,6 +8,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -19,15 +23,25 @@ public class CodeReviewOrchestrationService {
     public CodeReviewResult reviewCode(String code) {
         log.info("Iniciando revisión de código con ambos agentes");
 
+        try(ExecutorService executorService = Executors.newVirtualThreadPerTaskExecutor()) {
 
-        AgentReviewResult quality = reviewQuality(code);
-        AgentReviewResult security = reviewSecurity(code);
+            CompletableFuture<AgentReviewResult> qualityFuture = CompletableFuture.supplyAsync(() -> reviewQuality(code), executorService);
+            CompletableFuture<AgentReviewResult> securityFuture = CompletableFuture.supplyAsync(() -> reviewSecurity(code), executorService);
 
-        String status =
-                quality.status().equals("COMPLETED")
-                        && security.status().equals("COMPLETED") ? "COMPLETED" : "PARTIAL";
+            AgentReviewResult quality = qualityFuture.join();
+            AgentReviewResult security = securityFuture.join();
 
-        return new CodeReviewResult(status, quality, security);
+            String status =
+                    quality.status().equals("COMPLETED")
+                            && security.status().equals("COMPLETED") ? "COMPLETED" : "PARTIAL";
+
+            return new CodeReviewResult(status, quality, security);
+        } catch (Exception e) {
+            log.error("Error durante la revisión de código con ambos agentes: ", e);
+            return new CodeReviewResult("FAILED",
+                    new AgentReviewResult("QualityAgent", "FAILED", "No se pudo completar el análisis de calidad."),
+                    new AgentReviewResult("SecurityAgent", "FAILED", "No se pudo completar el análisis de seguridad."));
+        }
     }
 
     private AgentReviewResult reviewQuality(String code) {
