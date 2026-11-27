@@ -1,7 +1,8 @@
 package com.codereview.coderevieworchestrator.config;
 
-import io.a2a.client.http.A2AHttpClient;
-import io.a2a.client.http.A2AHttpResponse;
+import org.a2aproject.sdk.client.http.A2AHttpClient;
+import org.a2aproject.sdk.client.http.A2AHttpResponse;
+import org.a2aproject.sdk.client.http.ServerSentEvent;
 
 import java.io.IOException;
 import java.net.URI;
@@ -101,7 +102,7 @@ public class Http11A2AClient implements A2AHttpClient {
         }
 
         @Override
-        public CompletableFuture<Void> postAsyncSSE(Consumer<String> onMessage, Consumer<Throwable> onError, Runnable onComplete) {
+        public CompletableFuture<Void> postAsyncSSE(Consumer<ServerSentEvent> onMessage, Consumer<Throwable> onError, Runnable onComplete) {
             throw new UnsupportedOperationException("POST SSE no implementado");
         }
     }

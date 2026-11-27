@@ -2,7 +2,7 @@ package com.codereview.coderevieworchestrator.controller;
 
 import com.codereview.coderevieworchestrator.client.QualityAgentClient;
 import com.codereview.coderevieworchestrator.client.SecurityAgentClient;
-import io.a2a.spec.AgentCard;
+import org.a2aproject.sdk.spec.AgentCard;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,7 +17,6 @@ public class AgentController {
         this.qualityAgentClient = qualityAgentClient;
         this.securityAgentClient = securityAgentClient;
     }
-
 
     @PostMapping("/quality")
     public AgentCard getQualityAgent() {
