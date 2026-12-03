@@ -1,0 +1,32 @@
+info:
+  name: Reviews quality
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:8080/reviews/quality
+  headers:
+    - name: Content-Type
+      value: text/plain
+  body:
+    type: text
+    data: |-
+      public class Demo {
+          public void run() {
+              System.out.println("hola");
+              try {
+                  statement.executeQuery("SELECT * FROM users WHERE name = '" + input + "'");
+              } catch (Exception e) {
+                  e.printStackTrace();
+              }
+          }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

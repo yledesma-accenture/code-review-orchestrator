@@ -1,0 +1,27 @@
+info:
+  name: Reviews security
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8080/reviews/security
+  headers:
+    - name: Content-Type
+      value: text/plain
+  body:
+    type: text
+    data: |-
+      public class UserDao {
+          public void find(Statement statement, String input) throws Exception {
+              statement.executeQuery("SELECT * FROM users WHERE name = '" + input + "'");
+          }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

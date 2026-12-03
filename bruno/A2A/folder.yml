@@ -1,0 +1,7 @@
+info:
+  name: A2A
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
