@@ -12,19 +12,22 @@ Es una prueba de concepto para mostrar el SDK Java de A2A (`a2a-java` 1.5.1.Fina
 
 ## Cómo funciona
 
+```mermaid
+flowchart LR
+    C["Cliente<br/>(Bruno / curl)"]
+    O["Orquestador<br/>Java + Spring Boot :8080<br/>descubre cada AgentCard"]
+    Q["quality-review-agent<br/>Java + Spring Boot :8081"]
+    S["security-review-agent<br/>Python :8083"]
+
+    C -- "POST /reviews/all" --> O
+    O -- "SendMessage" --> Q
+    O -- "SendMessage" --> S
+    Q -- "hallazgos" --> O
+    S -- "hallazgos" --> O
+    O -- "{ status, quality, security }" --> C
 ```
-Cliente (Bruno / curl)
-        │  POST /reviews/all
-        ▼
-  Orquestador :8080
-   │  1. descubre cada AgentCard
-   │  2. envía SendMessage a los dos agentes a la vez
-   ├──────────────► quality-review-agent :8081
-   └──────────────► security-review-agent :8083
-   │  3. junta los hallazgos
-        ▼
-   { status, quality, security }
-```
+
+Los dos pedidos salen a la vez y el orquestador espera ambas respuestas antes de armar el resultado.
 
 - **Descubrimiento por tarjeta**: el orquestador no tiene los agentes "cableados". Lee la `AgentCard` de cada uno (`A2ACardResolver`) y desde ahí sabe a qué URL y con qué transporte hablarle.
 - **En paralelo**: las dos revisiones salen a la vez, cada una en un hilo virtual (`CodeReviewOrchestrationService`).
