@@ -1,6 +1,5 @@
 package com.codereview.coderevieworchestrator.client;
 
-import com.codereview.coderevieworchestrator.config.Http11A2AClient;
 import org.a2aproject.sdk.client.Client;
 import org.a2aproject.sdk.client.TaskEvent;
 import org.a2aproject.sdk.client.http.A2ACardResolver;
@@ -56,7 +55,7 @@ public class SecurityAgentClient {
         Client client = Client.builder(agentCard)
                 .withTransport(
                         JSONRPCTransport.class,
-                        new JSONRPCTransportConfig(new Http11A2AClient())
+                        new JSONRPCTransportConfig()
                 )
                 .addConsumers(List.of((event, card) -> {
                     if (event instanceof TaskEvent taskEvent) {
